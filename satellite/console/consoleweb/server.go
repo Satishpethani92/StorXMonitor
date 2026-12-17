@@ -348,6 +348,9 @@ func NewServer(logger *zap.Logger, config Config, service *console.Service, cons
 		Name: "_tokenKey",
 		Path: "/",
 	}, consolewebauth.CookieSettings{
+		Name: "_hasSession",
+		Path: "/",
+	}, consolewebauth.CookieSettings{
 		Name: "sso_state",
 		Path: "/",
 	}, consolewebauth.CookieSettings{
@@ -357,6 +360,9 @@ func NewServer(logger *zap.Logger, config Config, service *console.Service, cons
 
 	server.developerCookieAuth = consolewebauth.NewCookieAuth(consolewebauth.CookieSettings{
 		Name: "_developer_tokenKey",
+		Path: "/",
+	}, consolewebauth.CookieSettings{
+		Name: "_developer_hasSession",
 		Path: "/",
 	}, consolewebauth.CookieSettings{
 		Name: "developer_sso_state",
@@ -544,7 +550,7 @@ func NewServer(logger *zap.Logger, config Config, service *console.Service, cons
 	authRouter.Handle("/linkedin_register/mobile", server.ipRateLimiter.Limit(http.HandlerFunc(authController.HandleLinkedInRegisterWithAuthToken))).Methods(http.MethodPost, http.MethodOptions)
 
 	authRouter.Handle("/google-backup", server.ipRateLimiter.Limit(http.HandlerFunc(authController.GoogleBackupAuth))).Methods(http.MethodGet, http.MethodOptions)
-	authRouter.Handle("/microsoft-backup", server.ipRateLimiter.Limit(http.HandlerFunc(authController.MicrosoftBackupAuth))).Methods(http.MethodGet, http.MethodOptions)
+	authRouter.Handle("/microsoft-backup", server.ipRateLimiter.Limit(http.HandlerFunc(authController.MicrosoftBackupAuth))).Methods(http.MethodGet, http.MethodPost, http.MethodOptions)
 	authRouter.Handle("/register-google", server.ipRateLimiter.Limit(http.HandlerFunc(authController.RegisterGoogle))).Methods(http.MethodGet, http.MethodOptions)
 	authRouter.Handle("/login-google", server.ipRateLimiter.Limit(http.HandlerFunc(authController.LoginUserConfirm))).Methods(http.MethodGet, http.MethodOptions)
 	authRouter.Handle("/register-google-app", server.ipRateLimiter.Limit(http.HandlerFunc(authController.RegisterGoogleForApp))).Methods(http.MethodPost, http.MethodOptions)
